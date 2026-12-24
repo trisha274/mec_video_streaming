@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --metal-dark: #09090b; /* zinc-950 */
+  --metal-mid:  #18181b; /* zinc-900 */
+  --metal-light: #27272a; /* zinc-800 */
+  --brass: #e4e4e7; /* zinc-200 */
+  --led-green: #22c55e;
+  --led-red: #ef4444;
+  --led-amber: #f59e0b;
+  --led-inactive: #3f3f46;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-50;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--metal-dark);
+}
+
+/* ── Clean card (Shadcn style) ─────────────────────────────────────────────────── */
+.card,
+.skeubrutal-panel {
+  background: var(--metal-mid);
+  border: 1px solid var(--metal-light);
+  border-radius: 8px;
+}
+
+.skeubrutal-inset {
+  background: var(--metal-dark);
+  border: 1px solid var(--metal-light);
+  border-radius: 6px;
+}
+
+.skeubrutal-button {
+  transition: all 0.1s ease;
+  background: var(--metal-mid);
+  border: 1px solid var(--metal-light);
+  color: #fafafa;
+}
+
+.skeubrutal-button:hover {
+  background: #27272a; /* zinc-800 */
+}
+
+.skeubrutal-button:active {
+  background: #3f3f46; /* zinc-700 */
+  transform: translateY(1px);
+}
+
+/* Remove all glow/pulse animations from LEDs */
+.led-green-pulse {
+  background-color: var(--led-green);
+  border: 1px solid #14532d;
+}
+.led-red-strobe {
+  background-color: var(--led-red);
+  border: 1px solid #7f1d1d;
+}
+.led-amber-blink {
+  background-color: var(--led-amber);
+  border: 1px solid #78350f;
+}
+.led-green-steady {
+  background-color: var(--led-green);
+  border: 1px solid #14532d;
+}
+.led-inactive {
+  background-color: var(--led-inactive);
+  border: 1px solid #18181b;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NETWORK TOPOLOGY STYLES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@keyframes wireFlow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+.wire-path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.wire-glow {
+  fill: none;
+  stroke-width: 0; /* Remove glow */
+}
+
+.wire-active {
+  stroke-dasharray: 6 4;
+  animation: wireFlow 0.8s linear infinite;
+}
+
+/* Minimalist wire colors */
+.wire-color-origin,
+.wire-color-edge1,
+.wire-color-edge2 {
+  stroke: #a1a1aa; /* zinc-400 */
+}
+
+.wire-color-dead {
+  stroke: #27272a; /* zinc-800 */
+}
+
+.wire-color-error {
+  stroke: #ef4444; /* red-500 */
+}
+
+.topology-container {
+  background: var(--metal-dark);
+}
